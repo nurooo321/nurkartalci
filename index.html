@@ -426,8 +426,10 @@
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         .project-card {
@@ -439,20 +441,20 @@
         }
 
         .project-card:hover {
-            transform: translateY(-7px);
+            transform: translateY(-6px);
             box-shadow: var(--shadow);
         }
 
         .project-image {
             width: 100%;
-            height: 240px;
+            height: 185px;
             object-fit: cover;
             display: block;
             background: var(--surface-2);
         }
 
         .project-content {
-            padding: 25px;
+            padding: 20px;
         }
 
         .project-status {
@@ -463,18 +465,18 @@
             padding: 5px 11px;
             font-size: .75rem;
             font-weight: 700;
-            margin-bottom: 13px;
+            margin-bottom: 12px;
         }
 
         .project-title {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             margin-bottom: 9px;
         }
 
         .project-description {
             color: var(--muted);
-            font-size: .9rem;
-            margin-bottom: 18px;
+            font-size: .88rem;
+            margin-bottom: 16px;
         }
 
         .project-link {
@@ -485,10 +487,25 @@
             font-weight: 700;
             text-decoration: none;
             font-size: .9rem;
+            transition: gap .2s;
         }
 
         .project-link:hover {
             gap: 14px;
+        }
+
+        .lumi-cover {
+            height: 185px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #202b52, #6559a8, #b18bdc);
+            color: white;
+        }
+
+        .lumi-cover i {
+            font-size: 4rem;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,.2));
         }
 
         /* CONTACT */
@@ -832,8 +849,9 @@
                 padding: 20px 10px;
             }
 
-            .project-image {
-                height: 200px;
+            .project-image,
+            .lumi-cover {
+                height: 190px;
             }
         }
 
@@ -1073,8 +1091,14 @@
         <div class="container">
 
             <div class="section-heading reveal">
-                <p class="section-eyebrow" data-tr="Çalışmalarım" data-en="My Work">Çalışmalarım</p>
-                <h2 class="section-title" data-tr="Projelerim" data-en="My Projects">Projelerim</h2>
+                <p class="section-eyebrow"
+                   data-tr="Çalışmalarım"
+                   data-en="My Work">Çalışmalarım</p>
+
+                <h2 class="section-title"
+                    data-tr="Projelerim"
+                    data-en="My Projects">Projelerim</h2>
+
                 <p class="section-subtitle"
                    data-tr="Üzerinde çalıştığım ve geliştirdiğim projeler."
                    data-en="Projects I've built and worked on.">
@@ -1084,6 +1108,7 @@
 
             <div class="projects-grid">
 
+                <!-- GENEL KÜLTÜR QUIZ -->
                 <article class="project-card reveal">
                     <img
                         src="https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=900"
@@ -1092,81 +1117,59 @@
                         loading="lazy">
 
                     <div class="project-content">
-                        <span class="project-status" data-tr="Oynanabilir" data-en="Playable">Oynanabilir</span>
-                        <h3 class="project-title" data-tr="Genel Kültür Quiz" data-en="General Knowledge Quiz">Genel Kültür Quiz</h3>
+                        <span class="project-status"
+                              data-tr="Oynanabilir"
+                              data-en="Playable">Oynanabilir</span>
+
+                        <h3 class="project-title"
+                            data-tr="Genel Kültür Quiz"
+                            data-en="General Knowledge Quiz">
+                            Genel Kültür Quiz
+                        </h3>
+
                         <p class="project-description"
                            data-tr="Farklı kategorilerden sorular içeren interaktif bir genel kültür oyunu."
                            data-en="An interactive general knowledge quiz featuring questions from different categories.">
                             Farklı kategorilerden sorular içeren interaktif bir genel kültür oyunu.
                         </p>
+
                         <a href="quiz.html" class="project-link">
-                            <span data-tr="Oyunu İncele" data-en="Play Game">Oyunu İncele</span>
+                            <span data-tr="Oyunu İncele"
+                                  data-en="Play Game">Oyunu İncele</span>
                             <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
                 </article>
 
+                <!-- LUMI PLANNER -->
                 <article class="project-card reveal">
-                    <img
-                        src="images/ChatGPT Image 1 Nis 2026 12_33_22.png"
-                        alt="3D uçak simülatörü"
-                        class="project-image"
-                        loading="lazy">
-
-                    <div class="project-content">
-                        <span class="project-status" data-tr="Geliştiriliyor" data-en="In Development">Geliştiriliyor</span>
-                        <h3 class="project-title" data-tr="3D Uçak Simülatörü" data-en="3D Plane Simulator">3D Uçak Simülatörü</h3>
-                        <p class="project-description"
-                           data-tr="Three.js ile geliştirilen 3D uçak simülasyonu projesi."
-                           data-en="A 3D plane simulation project developed with Three.js.">
-                            Three.js ile geliştirilen 3D uçak simülasyonu projesi.
-                        </p>
-                        <a href="plane.html" class="project-link">
-                            <span data-tr="Projeyi İncele" data-en="Explore Project">Projeyi İncele</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
+                    <div class="lumi-cover" role="img" aria-label="Lumi Planner">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
                     </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <img
-                        src="images/ArabaYarisOyunlari-1.webp"
-                        alt="Araba yarışı oyunu"
-                        class="project-image"
-                        loading="lazy">
 
                     <div class="project-content">
-                        <span class="project-status" data-tr="Oynanabilir" data-en="Playable">Oynanabilir</span>
-                        <h3 class="project-title" data-tr="Araba Yarışı Oyunu" data-en="Car Racing Game">Araba Yarışı Oyunu</h3>
-                        <p class="project-description"
-                           data-tr="Engelleri aşarak en yüksek skoru elde etmeye çalıştığınız eğlenceli bir oyun."
-                           data-en="A fun game where you avoid obstacles and try to achieve the highest score.">
-                            Engelleri aşarak en yüksek skoru elde etmeye çalıştığınız eğlenceli bir oyun.
-                        </p>
-                        <a href="race.html" class="project-link">
-                            <span data-tr="Oyunu İncele" data-en="Play Game">Oyunu İncele</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
+                        <span class="project-status"
+                              data-tr="Geliştiriliyor"
+                              data-en="In Development">
+                            Geliştiriliyor
+                        </span>
 
-                <article class="project-card reveal">
-                    <img
-                        src="https://images.pexels.com/photos/4439444/pexels-photo-4439444.jpeg?auto=compress&cs=tinysrgb&w=900"
-                        alt="Snake oyunu"
-                        class="project-image"
-                        loading="lazy">
+                        <h3 class="project-title">Lumi Planner</h3>
 
-                    <div class="project-content">
-                        <span class="project-status" data-tr="Oynanabilir" data-en="Playable">Oynanabilir</span>
-                        <h3 class="project-title" data-tr="Snake Oyunu" data-en="Snake Game">Snake Oyunu</h3>
                         <p class="project-description"
-                           data-tr="Klasik yılan oyununun modern ve eğlenceli bir versiyonu."
-                           data-en="A modern and fun version of the classic Snake game.">
-                            Klasik yılan oyununun modern ve eğlenceli bir versiyonu.
+                           data-tr="Görevlerini, notlarını ve günlük planlarını tek bir yerde düzenleyebileceğin kişisel planlama uygulaması."
+                           data-en="A personal planner to organize your tasks, notes and daily schedule in one place.">
+                            Görevlerini, notlarını ve günlük planlarını tek bir yerde düzenleyebileceğin kişisel planlama uygulaması.
                         </p>
-                        <a href="snake.html" class="project-link">
-                            <span data-tr="Oyunu İncele" data-en="Play Game">Oyunu İncele</span>
+
+                        <a href="https://nurooo321.github.io/Lumi/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-link">
+                            <span data-tr="Projeyi İncele"
+                                  data-en="Explore Project">
+                                Projeyi İncele
+                            </span>
                             <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
