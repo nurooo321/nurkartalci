@@ -388,12 +388,15 @@
         /* SKILLS */
 
         .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            --cols: 4;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 18px;
         }
 
         .skill-card {
+            flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols));
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 16px;
@@ -503,9 +506,10 @@
             color: white;
         }
 
-        .lumi-cover i {
-            font-size: 4rem;
-            filter: drop-shadow(0 8px 12px rgba(0,0,0,.2));
+        .lumi-cover img {
+            width: 130px;
+            height: 130px;
+            filter: drop-shadow(0 8px 14px rgba(0,0,0,.28));
         }
 
         /* CONTACT */
@@ -747,7 +751,7 @@
             }
 
             .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
+                --cols: 2;
             }
         }
 
@@ -838,7 +842,7 @@
             }
 
             .skills-grid {
-                grid-template-columns: 1fr;
+                --cols: 1;
             }
 
             .about-cards {
@@ -1038,11 +1042,20 @@
                 </div>
 
                 <div class="skill-card reveal">
-                    <i class="fab fa-js"></i>
-                    <h3>JavaScript</h3>
-                    <p data-tr="Web sayfalarına etkileşim ve dinamik özellikler kazandırma."
-                       data-en="Adding interactivity and dynamic features to websites.">
-                        Web sayfalarına etkileşim ve dinamik özellikler kazandırma.
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                    <p data-tr="Python ile uygulama geliştirme ve problem çözme."
+                       data-en="Building applications and solving problems with Python.">
+                        Python ile uygulama geliştirme ve problem çözme.
+                    </p>
+                </div>
+
+                <div class="skill-card reveal">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <h3>Vibe Coding</h3>
+                    <p data-tr="Yapay zekâ araçlarıyla fikirleri hızla çalışan uygulamalara dönüştürme."
+                       data-en="Quickly turning ideas into working apps with AI tools.">
+                        Yapay zekâ araçlarıyla fikirleri hızla çalışan uygulamalara dönüştürme.
                     </p>
                 </div>
 
@@ -1067,9 +1080,9 @@
                 <div class="skill-card reveal">
                     <i class="fas fa-database"></i>
                     <h3>Programming & Database</h3>
-                    <p data-tr="Python, C#, SQL ve farklı yazılım teknolojileri üzerine çalışmalar."
-                       data-en="Working with Python, C#, SQL and different software technologies.">
-                        Python, C#, SQL ve farklı yazılım teknolojileri üzerine çalışmalar.
+                    <p data-tr="C#, SQL ve farklı yazılım teknolojileri üzerine çalışmalar."
+                       data-en="Working with C#, SQL and different software technologies.">
+                        C#, SQL ve farklı yazılım teknolojileri üzerine çalışmalar.
                     </p>
                 </div>
 
@@ -1143,8 +1156,8 @@
 
                 <!-- LUMI PLANNER -->
                 <article class="project-card reveal">
-                    <div class="lumi-cover" role="img" aria-label="Lumi Planner">
-                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                    <div class="lumi-cover">
+                        <img src="images/lumi-icon.webp" alt="Lumi Planner uygulama ikonu" width="130" height="130" loading="lazy">
                     </div>
 
                     <div class="project-content">
